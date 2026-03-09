@@ -92,11 +92,11 @@ def wrap_up_prompt(data, DB_schema_path, prompt_template, turn_i, data_sys, data
 
 def load_from_jsonl_dataset(prompt_path, sys_resp_path, user_1_resp_path, result_path, DB_schema_path, prompt_template, turn_i):
 
-    with open(sys_resp_path, 'r') as f:
+    with open(sys_resp_path, 'r', encoding='utf-8') as f:
         dataset_sys = [json.loads(line) for line in f]    
-    with open(user_1_resp_path, 'r') as f:
+    with open(user_1_resp_path, 'r', encoding='utf-8') as f:
         dataset_user_1 = [json.loads(line) for line in f]    
-    with open(prompt_path, 'r') as f:
+    with open(prompt_path, 'r', encoding='utf-8') as f:
         dataset = [json.loads(line) for line in f]
         dataset = [wrap_up_prompt(dataset[j], DB_schema_path, prompt_template, turn_i, dataset_sys[j], dataset_user_1[j]) for j in range(len(dataset))]
     

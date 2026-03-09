@@ -160,12 +160,12 @@ def wrap_up_prompt(data, DB_schema_path, external_kg_path, prompt_template, pati
 
 def load_from_jsonl_dataset(prompt_path, user_resp_path, result_path, DB_schema_path, external_kg_path, prompt_template, patience, turn_i, phase="amb"):
 
-    with open(user_resp_path, 'r') as f:
+    with open(user_resp_path, 'r', encoding='utf-8') as f:
         dataset_user = {}
         for line in f:
             dict = json.loads(line)
             dataset_user[dict["instance_id"]] = dict
-    with open(prompt_path, 'r') as f:
+    with open(prompt_path, 'r', encoding='utf-8') as f:
         dataset = [json.loads(line) for line in f]
         dataset = [wrap_up_prompt(dataset[j], DB_schema_path, external_kg_path, prompt_template, patience, turn_i, dataset_user, phase=phase) for j in range(len(dataset))]
         
