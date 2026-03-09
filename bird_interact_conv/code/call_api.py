@@ -28,9 +28,9 @@ def new_directory(path):
         os.makedirs(path)
 
 
-GEMINI_API_KEYS = model_config["gemini"]
+GEMINI_API_KEYS = None
 # Create an infinite key cycle
-gemini_key_cycle = itertools.cycle(GEMINI_API_KEYS)
+gemini_key_cycle = None
 
 
 def write_response(results, data_list, output_path):
@@ -124,7 +124,9 @@ def call_api_model(
     Sets up the correct backend client + model engine, then calls 'api_request'.
     """
     if "gpt" in model_name:
-        engine = model_name
+        # Use the explicit "model" key if present (needed for LM Studio which
+        # requires the exact loaded-model identifier, not just "gpt").
+        engine = model_config[model_name].get("model", model_name)
         client = OpenAI(
             base_url=model_config[model_name]["base_url"],
             api_key=model_config[model_name]["api_key"],
@@ -250,7 +252,7 @@ if __name__ == "__main__":
     args_parser = argparse.ArgumentParser()
     args_parser.add_argument("--prompt_path", type=str)
     args_parser.add_argument("--output_path", type=str)
-    args_parser.add_argument("--model_name", type=str, default="claude")
+    args_parser.add_argument("--model_name", type=str, default="gpt")
     args_parser.add_argument("--start_index", type=int, default=0)
     args = args_parser.parse_args()
 

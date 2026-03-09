@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+# set -e
 
 #####################################
 # Basic Configurations
@@ -7,9 +7,9 @@ set -e
 
 # Parameters:
 patience=3
-US_model_name="gpt-4.1-mini"
-system_model_name="gpt-4.1-mini"
-project_root="YOUR-ROOT"
+US_model_name="gpt"
+system_model_name="gpt"
+project_root="/app"
 dataset_name="bird-interact-lite"
 # ===========================================: Phase 1 (Ambiguity Resolution) :===========================================
 # Phase 1: Ambiguity Resolution
